@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My TV News Briefing</title>
+    <style>
+        :root {
+            --bg-color: #0f0f12;
+            --card-bg: #1a1a24;
+            --text-color: #f1f2f6;
+            --text-muted: #a4b0be;
+            --primary-accent: #ff4757; /* TV Live Color */
+            --nav-bg: #2f3542;
+            --nav-active: #54a0ff;
+            --border-ui: #222230;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.4;
+            padding: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 0 10px 0;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-accent);
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .timestamp {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* 16:9 Aspect Ratio Video Box */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+            margin: 10px 0 20px 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .video-wrapper iframe, .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Category Filter Buttons Grid */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            background-color: var(--nav-bg);
+            border: none;
+            color: var(--text-color);
+            padding: 10px 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--nav-active);
+            color: #fff;
+        }
+
+        /* News Cards Base */
+        .news-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-ui);
+            display: block; /* Managed by JS filter toggles */
+        }
+
+        .card-header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .category-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--nav-active);
+            background: rgba(84, 160, 255, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .news-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .news-summary {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .links-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-ui);
+            padding-top: 8px;
+        }
+
+        .links-bar a {
+            color: #54a0ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Viral Grid Layout (Vertical Orientation) */
+        .viral-divider {
+            border-top: 2px dashed var(--nav-bg);
+            margin: 25px 0 15px 0;
+            padding-top: 15px;
+        }
+
+        .video-wrapper.portrait {
+            padding-bottom: 177.77%; /* 9:16 layout */
+            max-width: 260px;
+            margin: 12px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><span class="live-dot"></span> Daily TV News Dashboard</h1>
+        <div class="timestamp">Broadcast Compiled: [AI_TIMESTAMP]</div>
+    </header>
+
+    <!-- DELIVERABLE 1: 10-MINUTE TV BROADCAST PLAYER -->
+    <section>
+        <div class="video-wrapper">
+            <!-- AI will replace this src with your generated HeyGen/InVideo stream URL -->
+            <iframe src="[AI_TV_BROADCAST_VIDEO_URL]" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- DELIVERABLE 2: INTERACTIVE CATEGORY QUICK NAVIGATION -->
+    <nav class="filter-grid">
+        <button class="filter-btn active" onclick="filterCategory('all')">📺 All Stories</button>
+        <button class="filter-btn" onclick="filterCategory('national')">🇮🇳 National</button>
+        <button class="filter-btn" onclick="filterCategory('international')">🌍 World</button>
+        <button class="filter-btn" onclick="filterCategory('tech-business')">📈 Business</button>
+        <button class="filter-btn" onclick="filterCategory('sports')">⚽ Sports</button>
+        <button class="filter-btn" onclick="filterCategory('entertainment')">🎬 Showbiz</button>
+    </nav>
+
+    <!-- FILTERABLE NEWS FEED -->
+    <section id="news-feed">
+
+        <!-- National Block Template -->
+        <div class="news-card" data-category="national">
+            <div class="card-header-meta">
+                <span class="category-badge">National</span>
+            </div>
+            <div class="news-title">[AI_NATIONAL_HEADLINE]</div>
+            <div class="news-summary">[AI_NATIONAL_SUMMARY_SENTENCE_1] [AI_NATIONAL_SUMMARY_SENTENCE_2]</div>
+            <div class="links-bar">
+                <a href="[AI_NATIONAL_SOURCE_URL]" target="_blank">🔗 Read Coverage</a>
+            </div>
+        </div>
+
+        <!-- International Block Template -->
+        <div class="news-card" data-category="international">
+            <div class="card-header-meta">
+                <span class="category-badge">International</span>
+            </div>
+            <div class="news-title">[AI_WORLD_HEADLINE]</div>
+            <div class="news-summary">[AI_WORLD_SUMMARY_SENTENCE_1] [AI_WORLD_SUMMARY_SENTENCE_2]</div>
+            <div class="links-bar">
+                <a href="[AI_WORLD_SOURCE_URL]" target="_blank">🔗 Read Coverage</a>
+            </div>
+        </div>
+
+        <!-- Tech/Business Block Template -->
+        <div class="news-card" data-category="tech-business">
+            <div class="card-header-meta">
+                <span class="category-badge">Tech & Business</span>
+            </div>
+            <div class="news-title">[AI_BUSINESS_HEADLINE]</div>
+            <div class="news-summary">[AI_BUSINESS_SUMMARY_SENTENCE_1] [AI_BUSINESS_SUMMARY_SENTENCE_2]</div>
+            <div class="links-bar">
+                <a href="[AI_BUSINESS_SOURCE_URL]" target="_blank">🔗 Read Coverage</a>
+            </div>
+        </div>
+
+        <!-- Sports Block Template -->
+        <div class="news-card" data-category="sports">
+            <div class="card-header-meta">
+                <span class="category-badge">Sports</span>
+            </div>
+            <div class="news-title">[AI_SPORTS_HEADLINE]</div>
+            <div class="news-summary">[AI_SPORTS_SUMMARY_SENTENCE_1] [AI_SPORTS_SUMMARY_SENTENCE_2]</div>
+            <div class="links-bar">
+                <a href="[AI_SPORTS_SOURCE_URL]" target="_blank">🔗 Read Coverage</a>
+            </div>
+        </div>
+
+        <!-- Entertainment Block Template -->
+        <div class="news-card" data-category="entertainment">
+            <div class="card-header-meta">
+                <span class="category-badge">Entertainment</span>
+            </div>
+            <div class="news-title">[AI_SHOWBIZ_HEADLINE]</div>
+            <div class="news-summary">[AI_SHOWBIZ_SUMMARY_SENTENCE_1] [AI_SHOWBIZ_SUMMARY_SENTENCE_2]</div>
+            <div class="links-bar">
+                <a href="[AI_SHOWBIZ_SOURCE_URL]" target="_blank">🔗 Read Coverage</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- VIRAL / SHORT-FORM MEDIA WRAPPER -->
+    <section class="viral-divider">
+        <h2 style="font-size: 1.2rem; margin-bottom: 12px;">🔥 Trending Reels & Shorts</h2>
+        
+        <div class="news-card">
+            <div class="news-title" style="font-size: 0.95rem;">[AI_VIRAL_TOPIC]</div>
+            <div class="news-summary" style="font-size: 0.85rem;">[AI_VIRAL_DESCRIPTION]</div>
+            <div class="video-wrapper portrait">
+                <!-- Tailored specifically for 9:16 mobile feeds -->
+                <iframe src="[AI_VIRAL_VIDEO_EMBED_URL]" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT-SIDE CATEGORY FILTER LOGIC -->
+    <script>
+        function filterCategory(category) {
+            // Update active states on the button list
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Toggle element card visibility classes
+            const cards = document.querySelectorAll('.news-card');
+            cards.forEach(card => {
+                // Skip layout calculations for elements inside the viral wrapper
+                if (card.parentElement.classList.contains('viral-divider')) return;
+                
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
